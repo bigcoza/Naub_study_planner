@@ -143,18 +143,23 @@
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, query, orderBy, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    const firebaseConfig = {
-  apiKey: "AIzaSyC2ksJ_kmr9OXP6yKErrvEzjaVqPt4qhqc",
-  authDomain: "naub-study-planner.firebaseapp.com",
-  projectId: "naub-study-planner",
-  storageBucket: "naub-study-planner.firebasestorage.app",
-  messagingSenderId: "973970572074",
-  appId: "1:973970572074:web:5444da25e39aa2b2e29453"
-};
+    import { getFirestore, collection, addDoc, getDocs, query, orderBy, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+    const firebaseConfig = {
+      apiKey: "AIzaSyC2ksJ_kmr9OXP6yKErrvEzjaVqPt4qhqc",
+            authDomain: "naub-study-planner.firebaseapp.com",
+      projectId: "naub-study-planner",
+      storageBucket: "naub-study-planner.firebasestorage.app",
+      messagingSenderId: "973970572074",
+      appId: "1:973970572074:web:1ca80cb9dbbca636e29453",
+      measurementId: "G-D41JFZ7GX3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const analytics = getAnalytics(app);
+    
 let courses = JSON.parse(localStorage.getItem('naub_courses') || '[]');
 let tasks = JSON.parse(localStorage.getItem('naub_tasks') || '[]');
 
